@@ -1,6 +1,6 @@
 [workspace]
 authors = ["Gareth Rogers <gareth.j.rogers@gmail.com>"]
-channels = ["https://conda.modular.com/max", "conda-forge"]
+channels = ["https://conda.modular.com/max", "https://repo.prefix.dev/modular-community", "conda-forge"]
 name = "advent-of-code-2026"
 platforms = ["osx-arm64"]
 version = "0.1.0"
@@ -10,3 +10,4 @@ test = "mojo run -I src test/test_2026.mojo"
 
 [dependencies]
 mojo = ">=1.2.0,<2"
+argmojo = ">=0.10.0,<0.11"
