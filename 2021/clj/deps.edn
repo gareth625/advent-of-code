@@ -1,0 +1,8 @@
+{:paths ["src"]
+ :aliases
+ {:day-1
+  {:exec-fn advent-of-code-2021.day-1/-main}
+  :day-2
+  {:exec-fn advent-of-code-2021.day-2/-main}
+  :day-3
+  {:exec-fn advent-of-code-2021.day-3/-main}}}

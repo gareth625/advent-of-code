@@ -1,0 +1,13 @@
+.DS_Store
+**/inputs
+env
+
+# Clojure / Calva / LSP
+.clj-kondo/.cache/
+.lsp/.cache/
+.calva/
+.cpcache/
+.nrepl-port
+
+# Haskell Stack
+.stack-work/
