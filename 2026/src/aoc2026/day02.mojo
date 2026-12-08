@@ -1,14 +1,10 @@
 from std.pathlib import Path
 
 
-# roygbv
-
-def part1(input: Path) raises -> Int:
-    var program = input.read_text().strip().splitlines()
-
+def _distance(program: StringSpan) raises -> Int:
     var from_ = "r"
     var distance = 0
-    for to in program[0]:
+    for to in program:
         var to_s = String(to)
         match (from_, to_s):
             case ("r", "o"):
@@ -91,5 +87,29 @@ def part1(input: Path) raises -> Int:
     return distance
 
 
+def part1(input: Path) raises -> Int:
+    var program = input.read_text().strip().splitlines()[0]
+
+    return _distance(program)
+
+
+
 def part2(input: Path) raises -> Int:
-    return 0
+    var program = input.read_text().strip().splitlines()[0]
+
+    var grouped : Dict[String, String] = {
+        "r": String(),
+        "o": String(),
+        "y": String(),
+        "g": String(),
+        "b": String(),
+        "v": String()
+    }
+    for move in program:
+        grouped[String(move)] += String(move)
+
+    var new_program = String()
+    for colour in ["r", "v", "b", "g", "y", "o"]:
+        new_program += grouped[colour]
+
+    return _distance(new_program)
