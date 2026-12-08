@@ -1,6 +1,7 @@
 from std.collections import Counter
 from std.pathlib import Path
 
+
 def part1(input: Path) raises -> Int:
     var ids = input.read_text().strip().splitlines()
 
@@ -11,6 +12,7 @@ def part1(input: Path) raises -> Int:
         result *= Int(String(tuple._value))
 
     return result
+
 
 def part2(input: Path) raises -> Int:
     var ids = input.read_text().strip().splitlines()

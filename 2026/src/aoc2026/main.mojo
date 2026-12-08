@@ -2,7 +2,7 @@ from std.pathlib import Path
 
 from argmojo import Parsable, Option
 
-from aoc2026 import day01
+from aoc2026 import day01, day02
 
 struct Search(Parsable):
     var day: Option[Int, help="Day to run", required=True]
@@ -36,6 +36,9 @@ def main() raises:
             case 1:
                 part1 = day01.part1(input)
                 part2 = day01.part2(input)
+            case 2:
+                part1 = day02.part1(input)
+                part2 = day02.part2(input)
             case _:
                 raise Error(t"\tUnimplemented day: {day}")
     except e:

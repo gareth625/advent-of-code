@@ -1,15 +1,45 @@
 from std.pathlib import Path
 from std.testing import TestSuite, assert_equal
 
-from aoc2026 import day01
+from aoc2026 import day01, day02
 
-def test_day01_part1() raises:
-    var input = Path("inputs/day01/test-input.txt")
-    assert_equal(day01.part1(input), 186276)
 
-def test_day01_part2() raises:
-    var input = Path("inputs/day01/test-input.txt")
-    assert_equal(day01.part2(input), 193050)
+@fieldwise_init
+struct TestCase(Copyable):
+    var day: String
+    var part1: def(Path) raises thin -> Int
+    var part1_expected: Int
+    var part2: def(Path) raises thin -> Int
+    var part2_expected: Int
+
+
+def get_test_cases() -> List[TestCase]:
+    return [
+        TestCase(
+            day="01",
+            part1=day01.part1,
+            part1_expected=186276,
+            part2=day01.part2,
+            part2_expected=193050
+        ),
+        TestCase(
+            day="02",
+            part1=day02.part1,
+            part1_expected=11,
+            part2=day02.part2,
+            part2_expected=0
+        ),
+]
+
+
+def test_part() raises:
+    var test_cases = get_test_cases()
+    for test_case in test_cases:
+        var input = Path(String(t"inputs/day{test_case.day}/test-input.txt"))
+
+        assert_equal(test_case.part1(input), test_case.part1_expected)
+        assert_equal(test_case.part2(input), test_case.part2_expected)
+
 
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
