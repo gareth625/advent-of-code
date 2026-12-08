@@ -14,30 +14,34 @@ struct Search(Parsable):
 
 def main() raises:
     var arguments = Search.parse()
+    var day = arguments.day.value
+    var input = Path(arguments.path.value)
 
     print("-" * 8)
     print("Advent of Code 2026")
-    print("\tDay: ", arguments.day.value)
-    print("\tPath: ", arguments.path.value)
+    print(t"\tDay: {day}")
+    print(t"\tInput: {input}")
     print("-" * 4)
 
+    var part1: Int
+    var part2: Int
     try:
-        var input = Path(arguments.path.value)
-
         if not input.exists():
             raise Error(t"Input file: {input} does not exist")
 
         if not input.is_file():
             raise Error(t"Input file: {input} is not a file")
 
-        var day = arguments.day.value
         match day:
             case 1:
-                print(t"\tDay {day}, part 1: {day01.part1(input)}")
-                print(t"\tDay {day}, part 2: {day01.part2(input)}")
+                part1 = day01.part1(input)
+                part2 = day01.part2(input)
             case _:
-                print(t"\tUnimplemented day: {day}")
+                raise Error(t"\tUnimplemented day: {day}")
     except e:
         print(e)
+    else:
+        print(t"\tDay {day}, part 1: {part1}")
+        print(t"\tDay {day}, part 2: {part2}")
 
     print("-" * 8)
