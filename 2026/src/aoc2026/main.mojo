@@ -4,13 +4,17 @@ from argmojo import Parsable, Option
 
 from aoc2026 import day01, day02
 
+
 struct Search(Parsable):
     var day: Option[Int, help="Day to run", required=True]
-    var path: Option[String, help="Relative path to the input file", required=True]
+    var path: Option[
+        String, help="Relative path to the input file", required=True
+    ]
 
     @staticmethod
     def description() -> String:
         return "Run Advent of Code Day n"
+
 
 def main() raises:
     var arguments = Search.parse()

@@ -20,25 +20,29 @@ def get_test_cases() -> List[TestCase]:
             part1=day01.part1,
             part1_expected=186276,
             part2=day01.part2,
-            part2_expected=193050
+            part2_expected=193050,
         ),
         TestCase(
             day="02",
             part1=day02.part1,
             part1_expected=11,
             part2=day02.part2,
-            part2_expected=33
+            part2_expected=33,
         ),
-]
+    ]
 
 
 def test_part() raises:
     var test_cases = get_test_cases()
     for test_case in test_cases:
-        var input_1 = Path(String(t"inputs/day{test_case.day}/test-input-1.txt"))
+        var input_1 = Path(
+            String(t"inputs/day{test_case.day}/test-input-1.txt")
+        )
         assert_equal(test_case.part1(input_1), test_case.part1_expected)
 
-        var input_2 = Path(String(t"inputs/day{test_case.day}/test-input-2.txt"))
+        var input_2 = Path(
+            String(t"inputs/day{test_case.day}/test-input-2.txt")
+        )
         assert_equal(test_case.part2(input_2), test_case.part2_expected)
 
 

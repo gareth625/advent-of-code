@@ -7,6 +7,7 @@ version = "0.1.0"
 
 [tasks]
 aoc = "mojo run -I src src/aoc2026/main.mojo"
+format = "mojo format ./src ./test"
 test = "mojo run -I src test/test_2026.mojo"
 
 [dependencies]

@@ -93,17 +93,16 @@ def part1(input: Path) raises -> Int:
     return _distance(program)
 
 
-
 def part2(input: Path) raises -> Int:
     var program = input.read_text().strip().splitlines()[0]
 
-    var grouped : Dict[String, String] = {
+    var grouped: Dict[String, String] = {
         "r": String(),
         "o": String(),
         "y": String(),
         "g": String(),
         "b": String(),
-        "v": String()
+        "v": String(),
     }
     for move in program:
         grouped[String(move)] += String(move)
