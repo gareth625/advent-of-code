@@ -43,6 +43,12 @@ comptime test_cases: List[TestCase] = [
         func=day03.part1,
         expected=30,
     ),
+    TestCase(
+        day="03",
+        part=2,
+        func=day03.part2,
+        expected=1,
+    ),
 ]
 
 

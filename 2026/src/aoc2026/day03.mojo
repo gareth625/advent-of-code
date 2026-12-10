@@ -66,3 +66,26 @@ def part1(input: Path) raises -> Int:
             # print(t"Squares: {squares}")
 
     return squares
+
+
+def part2(input: Path) raises -> Int:
+    var tree = "#"
+    # var ground = "."
+
+    var rows = input.read_text().strip().splitlines()
+    var grid = List[String]()
+
+    var ncols = len(rows)
+    var nrows = 0
+    for row in rows:
+        nrows += 1
+        for column in row.strip():
+            grid.append(String(column))
+    var ncells = len(grid)
+
+    print(t"Cells: {ncells}, Rows: {nrows}, Columns: {ncols}")
+    print(grid)
+
+    var squares: Int = 0
+
+    return squares

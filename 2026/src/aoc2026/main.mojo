@@ -45,7 +45,7 @@ def main() raises:
                 part2 = day02.part2(input)
             case 3:
                 part1 = day03.part1(input)
-                part2 = -1
+                part2 = day03.part2(input)
             case _:
                 raise Error(t"\tUnimplemented day: {day}")
     except e:
