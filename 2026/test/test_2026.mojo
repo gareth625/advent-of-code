@@ -1,7 +1,7 @@
 from std.pathlib import Path
 from std.testing import TestSuite, assert_equal
 
-from aoc2026 import day01, day02
+from aoc2026 import day01, day02, day03
 
 
 @fieldwise_init
@@ -36,6 +36,12 @@ comptime test_cases: List[TestCase] = [
         part=2,
         func=day02.part2,
         expected=33,
+    ),
+    TestCase(
+        day="03",
+        part=1,
+        func=day03.part1,
+        expected=30,
     ),
 ]
 
