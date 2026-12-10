@@ -9,6 +9,8 @@ version = "0.1.0"
 aoc = "mojo run -I src src/aoc2026/main.mojo"
 format = "mojo format ./src ./test"
 test = { cmd = "mojo run -I src test/test_2026.mojo", depends-on = [ "format" ] }
+compile = { cmd = "mojo build --optimization-level 3 -I src --Werror -o bin/aoc src/aoc2026/main.mojo", depends-on = [ "format" ]}
+debug-compile = { cmd = "mojo build --debug-level full -I src --Werror -o bin/debug/aoc src/aoc2026/main.mojo", depends-on = [ "format", "test" ]}
 
 [dependencies]
 mojo = ">=1.2.0,<2"
